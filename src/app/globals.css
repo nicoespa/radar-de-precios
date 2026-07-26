@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Radar de Precios — sistema visual
+   ==========================================================================
+   Superficie de papel, tinta cálida, un azul institucional que sostiene la
+   navegación y una rampa ámbar que carga el dato. Sin sombras, sin
+   degradados de relleno, sin tarjetas flotantes: la jerarquía se construye
+   con espacio, escala tipográfica y filetes de un píxel.
+
+   Todos los pares texto/fondo del sistema superan WCAG 2.2 AA; los tonos de
+   las rampas de datos están verificados como texto sobre relleno y como
+   contraste entre escalones contiguos.
+   ========================================================================== */
+
+@theme {
+  /* --- Superficies ------------------------------------------------------ */
+  --color-marfil: #faf7f0;
+  --color-marfil-hondo: #f1ebdf;
+  --color-marfil-tenue: #f6f2e9;
+  --color-papel: #ffffff;
+
+  /* --- Filetes ---------------------------------------------------------- */
+  --color-linea: #e3dccd;
+  --color-linea-fuerte: #c9bfa9;
+
+  /* --- Tinta ------------------------------------------------------------ */
+  --color-tinta: #191510;
+  --color-tinta-media: #5a5243;
+  --color-tinta-suave: #6d6555;
+
+  /* --- Institucional ---------------------------------------------------- */
+  --color-azul: #12395b;
+  --color-azul-claro: #2c6288;
+  --color-azul-tenue: #dfe7ee;
+
+  /* --- Datos ------------------------------------------------------------ */
+  --color-turquesa: #1f7a87;
+  --color-turquesa-tenue: #d9e8e9;
+  --color-ambar: #a55c0b;
+  --color-ambar-medio: #ce8734;
+  --color-ambar-tenue: #f6e7cd;
+
+  /* --- Rampa secuencial: dispersión ------------------------------------- */
+  /* Marfil → ámbar → siena. Perceptualmente creciente, legible en
+     escala de grises y distinguible con deuteranopía y protanopía. */
+  --color-rampa-0: #f5efe2;
+  --color-rampa-1: #efd8a2;
+  --color-rampa-2: #e2b36c;
+  --color-rampa-3: #ce8734;
+  --color-rampa-4: #ac5f19;
+  --color-rampa-5: #7f3d0d;
+
+  /* --- Rampa divergente: diferencia contra el promedio ------------------ */
+  /* Turquesa ↔ ámbar. El par azul/naranja es el que mejor se sostiene en
+     los tres tipos de daltonismo más frecuentes. */
+  --color-div-neg-3: #0f6b78;
+  --color-div-neg-2: #5799a1;
+  --color-div-neg-1: #a9c6c8;
+  --color-div-0: #ede6d8;
+  --color-div-pos-1: #ebc88c;
+  --color-div-pos-2: #d2953b;
+  --color-div-pos-3: #a85f10;
+
+  /* --- Tipografía ------------------------------------------------------- */
+  /* Ambas familias fueron diseñadas en la Argentina: Alegreya por Huerta
+     Tipográfica y Archivo por Omnibus-Type. Es la manera de que el sitio se
+     lea argentino sin recurrir a la escarapela. */
+  --font-texto: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-alegreya), ui-serif, Georgia, serif;
+
+  --text-cifra: 3.75rem;
+  --text-cifra--line-height: 0.92;
+  --text-cifra--letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --alto-header: 4rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Ningún ancla queda tapada por el header pegajoso. */
+  scroll-padding-top: calc(var(--alto-header) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-marfil);
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Los números se alinean en columna en todas partes: tablas, gráficos,
+   cifras destacadas. `zero` da el cero barrado de Archivo, que evita
+   confundirlo con la O mayúscula en las tablas de datos. */
+.tabular,
+table,
+th,
+td,
+.cifra {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "lnum", "zero";
+}
+
+/* Versalitas reales de Alegreya para los rótulos de sección. */
+.versalita {
+  font-family: var(--font-editorial);
+  font-feature-settings: "smcp", "c2sc";
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.09em;
+}
+
+/* ==========================================================================
+   Foco
+   ==========================================================================
+   Un solo anillo, siempre visible, con suficiente contraste sobre papel y
+   sobre relleno de color. Nunca se elimina el outline sin reemplazarlo.
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-azul);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Sobre rellenos oscuros del mapa el anillo azul se pierde: se dobla con un
+   halo claro por fuera. */
+.foco-sobre-color:focus-visible {
+  outline: 2px solid var(--color-papel);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px var(--color-azul);
+}
+
+/* ==========================================================================
+   Movimiento
+   ==========================================================================
+   Las transiciones son funcionales: acompañan un cambio de estado que la
+   persona provocó. Con `prefers-reduced-motion` desaparecen por completo,
+   incluido el scroll suave.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Utilidades
+   ========================================================================== */
+
+/* Texto sólo para lectores de pantalla. */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Salto de navegación: invisible hasta que recibe foco. */
+.salto-contenido {
+  position: absolute;
+  left: 0.75rem;
+  top: -100%;
+  z-index: 100;
+  background: var(--color-azul);
+  color: var(--color-papel);
+  padding: 0.625rem 1rem;
+  border-radius: 2px;
+  transition: top 120ms ease-out;
+}
+.salto-contenido:focus {
+  top: 0.75rem;
+}
+
+/* Contenedor de scroll horizontal para tablas y gráficos anchos.
+   El body nunca desborda: desborda esta caja, y se avisa. */
+.scroll-lateral {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-linea-fuerte) transparent;
+}
+
+/* Trama diagonal para las áreas sin datos suficientes. El patrón, y no sólo
+   el color, es lo que comunica el estado. */
+.trama-sin-datos {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-linea) 0,
+    var(--color-linea) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+@media print {
+  .no-imprimir {
+    display: none !important;
+  }
+}
