@@ -46,3 +46,4 @@ next-env.d.ts
 # Volcados crudos de SEPA (~330 MB por día); se regeneran con npm run sepa
 data/sepa-crudo/
 !.env.example
+!.env.production
