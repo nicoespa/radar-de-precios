@@ -2,19 +2,22 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Share2, Check } from "lucide-react";
+import { Share2, Check, MessageCircle } from "lucide-react";
 import type {
   CategoryRecord,
   FilterCatalog,
   HistoricalSeries,
+  MetricId,
   ProvinceComparisonRow,
   ProvinceRecord,
+  TimeWindow,
 } from "@/data/types";
 import {
   buildExplorerHref,
   defaultExplorerState,
   hasActiveFilters,
   type ExplorerState,
+  type ExplorerView,
 } from "@/lib/filters";
 import { buildScaleForMetric } from "@/lib/viz/scales";
 import { describeMap } from "@/lib/insight";
@@ -33,6 +36,7 @@ import { ProvinceComparison } from "@/components/viz/province-comparison";
 import { FilterBar } from "./filter-bar";
 import { ViewSwitcher } from "./view-switcher";
 import { formatInteger, formatPercent, formatPointsShort } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 /**
  * Explorador.
@@ -101,6 +105,72 @@ export function Explorer({
     }
   };
 
+  /**
+   * WhatsApp es el canal por el que esta audiencia comparte de verdad. El
+   * mensaje lleva la oración generada —la conclusión, no sólo un enlace— y
+   * la persona lo revisa y lo manda desde su propia aplicación.
+   */
+  const shareWhatsApp = () => {
+    const url = `${window.location.origin}${buildExplorerHref(state, catalog)}`;
+    const text = `${insight}\n${url}`;
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  };
+
+  /**
+   * Atajos con forma de pregunta. Cada uno resuelve vista, ventana, categoría
+   * e indicador de una vez, y conserva el recorte geográfico y el período que
+   * la persona ya eligió: la pregunta «¿qué categoría conviene comparar?» vale
+   * igual para todo el país que para Córdoba.
+   */
+  const quickQuestions = React.useMemo(() => {
+    const base = {
+      window: "mes" as TimeWindow,
+      categoryId: null as string | null,
+      metric: "dispersion" as MetricId,
+    };
+    const questions = [
+      {
+        id: "diferencias",
+        label: "¿Dónde hay más diferencias de precios?",
+        patch: { ...base, view: "mapa" as ExplorerView },
+      },
+      {
+        id: "categorias",
+        label: "¿Qué categoría conviene comparar?",
+        patch: { ...base, view: "ranking" as ExplorerView },
+      },
+      {
+        id: "tendencia",
+        label: "¿La dispersión sube o baja?",
+        patch: { ...base, view: "evolucion" as ExplorerView, window: "12m" as TimeWindow },
+      },
+      {
+        id: "promedio",
+        label: "¿Qué jurisdicciones se apartan del promedio?",
+        patch: { ...base, view: "mapa" as ExplorerView, metric: "diferenciaNacional" as MetricId },
+      },
+    ];
+    const top = ranking[0];
+    if (top) {
+      questions.push({
+        id: "top-categoria",
+        label: `¿Dónde comparo ${top.categoryName.toLocaleLowerCase("es-AR")}?`,
+        patch: { ...base, view: "mapa" as ExplorerView, categoryId: top.categoryId },
+      });
+    }
+    return questions;
+  }, [ranking]);
+
+  const isQuestionActive = (patch: (typeof quickQuestions)[number]["patch"]) =>
+    state.view === patch.view &&
+    state.window === patch.window &&
+    (state.categoryId ?? null) === patch.categoryId &&
+    state.metric === patch.metric;
+
   const noResults = ranking.length === 0 && values.length === 0;
 
   return (
@@ -109,6 +179,31 @@ export function Explorer({
 
       <Container width="ancho">
         <div className="py-8 sm:py-10">
+          <div className="mb-7">
+            <p className="versalita text-tinta-suave text-sm">Preguntas rápidas</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {quickQuestions.map((question) => {
+                const active = isQuestionActive(question.patch);
+                return (
+                  <button
+                    key={question.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => update(question.patch)}
+                    className={cn(
+                      "min-h-11 border px-3 text-sm transition-colors sm:min-h-9",
+                      active
+                        ? "border-azul bg-azul text-papel"
+                        : "border-linea-fuerte text-tinta-media hover:border-azul hover:text-azul",
+                    )}
+                  >
+                    {question.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* La oración se actualiza con los filtros y encabeza las tres vistas. */}
           <p
             aria-live="polite"
@@ -129,13 +224,17 @@ export function Explorer({
                   Restablecer filtros
                 </Button>
               ) : null}
+              <Button variant="secondary" size="sm" onClick={shareWhatsApp}>
+                <MessageCircle aria-hidden className="size-4" strokeWidth={2} />
+                Enviar por WhatsApp
+              </Button>
               <Button variant="secondary" size="sm" onClick={share}>
                 {copied ? (
                   <Check aria-hidden className="size-4" strokeWidth={2} />
                 ) : (
                   <Share2 aria-hidden className="size-4" strokeWidth={2} />
                 )}
-                {copied ? "Enlace copiado" : "Compartir esta vista"}
+                {copied ? "Enlace copiado" : "Copiar enlace"}
               </Button>
             </div>
           </div>

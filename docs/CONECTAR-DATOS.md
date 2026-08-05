@@ -2,6 +2,11 @@
 
 Guía para reemplazar los datos simulados por la fuente real del Centro.
 
+> La fuente primaria es el dataset abierto **Precios Claros - Base SEPA**. Qué publica, con
+> qué frecuencia, cómo son los archivos por dentro y cómo automatizar la descarga está
+> investigado en [FUENTE-SEPA.md](FUENTE-SEPA.md). Este documento cubre el otro extremo: la
+> frontera de código donde esos datos entran a la aplicación.
+
 ---
 
 ## El punto de entrada

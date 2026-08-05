@@ -220,6 +220,36 @@ texto.
 pestañas la mitad del contenido se vuelve invisible para el buscador y para quien imprime, y
 obliga a elegir un nivel antes de saber cuál necesita.
 
+### 22. La personalización vive en el dispositivo, no en una cuenta
+
+El módulo «¿Y en tu provincia?» de la portada recuerda la jurisdicción elegida en
+`localStorage` (`src/lib/preferences.ts`) y en la próxima visita ya viene armado. **No hay
+cuentas ni cookies de seguimiento:** un sitio que publica datos públicos no necesita saber
+quién lo lee, y pedir un registro para responder «¿cómo está mi provincia?» sería ponerle un
+molinete a un dato abierto. Si el almacenamiento está bloqueado, la elección vive en memoria
+durante la visita y el módulo funciona igual.
+
+La misma elección alimenta el comparador de la portada: el ejemplo genérico (CABA, Córdoba,
+Neuquén) se vuelve el ejemplo propio, hasta que la persona toca el comparador y pasa a mandar
+lo que eligió ahí.
+
+### 23. El explorador abre con preguntas, no sólo con filtros
+
+Seis selectores comunican potencia, pero no dicen para qué sirve la herramienta. La fila de
+«preguntas rápidas» («¿Qué categoría conviene comparar?», «¿La dispersión sube o baja?»)
+traduce las combinaciones útiles de filtros al idioma de quien llega por primera vez: cada
+chip resuelve vista, ventana, categoría e indicador de una vez, y **conserva el recorte
+geográfico y el período ya elegidos**, porque la misma pregunta vale para todo el país o para
+una provincia. Como el estado vive en la URL, un chip no agrega estado nuevo: es un atajo
+hacia uno que ya existía.
+
+### 24. Compartir es WhatsApp, no un ícono de red social
+
+El botón «Enviar por WhatsApp» arma el mensaje con la oración generada —la conclusión, no un
+enlace pelado— y lo deja listo en la aplicación de la persona, que lo revisa y decide a quién
+mandarlo. Para esta audiencia WhatsApp es el canal real de circulación; una hilera de íconos
+de redes sería decoración.
+
 ---
 
 ## Tipografía

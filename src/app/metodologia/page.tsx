@@ -40,7 +40,10 @@ const SECCIONES = [
 
 export default async function MetodologiaPage() {
   const repository = getPriceDataRepository();
-  const glossary = await repository.getGlossary();
+  const [glossary, datasetMetadata] = await Promise.all([
+    repository.getGlossary(),
+    repository.getMetadata(),
+  ]);
 
   return (
     <>
@@ -550,7 +553,7 @@ export default async function MetodologiaPage() {
           <Button asChild variant="secondary" size="lg">
             <Link href="/explorar">Explorar el índice</Link>
           </Button>
-          <DemoBadge className="ml-auto" />
+          {datasetMetadata.isDemoData ? <DemoBadge className="ml-auto" /> : null}
         </div>
       </Section>
     </>

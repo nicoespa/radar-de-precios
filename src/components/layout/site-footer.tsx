@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ExternalLink, Radar } from "lucide-react";
 import { DATASET_METADATA, SITE } from "@/data/metadata";
+import { getPriceDataRepository } from "@/lib/repository";
 import { Container } from "@/components/ui/section";
 import { formatDate } from "@/lib/format";
 
@@ -25,7 +26,10 @@ const COLUMNS = [
   },
 ] as const;
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  // La fecha y las licencias salen del repositorio, no de las constantes:
+  // con la fuente real conectada, el pie tiene que decir la fecha real.
+  const metadataset = await getPriceDataRepository().getMetadata();
   return (
     <footer className="border-linea bg-marfil-tenue border-t">
       <Container width="ancho">
@@ -84,17 +88,26 @@ export function SiteFooter() {
         <div className="border-linea flex flex-col gap-4 border-t py-7 text-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="text-tinta-suave space-y-1.5">
             <p>
-              Datos elaborados a partir de {DATASET_METADATA.sourceFullName} ({DATASET_METADATA.sourceName}),
-              información pública.
+              Datos elaborados a partir de{" "}
+              <a
+                href={metadataset.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-azul underline decoration-linea-fuerte underline-offset-[3px]"
+              >
+                {metadataset.sourceFullName} ({metadataset.sourceName})
+                <span className="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+              , datos abiertos publicados bajo licencia {metadataset.sourceLicense}.
             </p>
             <p>
               Licencia de republicación:{" "}
-              <span className="text-ambar font-medium">{DATASET_METADATA.license}</span>
+              <span className="text-ambar font-medium">{metadataset.license}</span>
             </p>
           </div>
           <div className="text-tinta-suave space-y-1.5 sm:text-right">
             <p className="tabular">
-              Última actualización: {formatDate(DATASET_METADATA.lastUpdated)}
+              Última actualización: {formatDate(metadataset.lastUpdated)}
             </p>
             <p>
               Contacto:{" "}

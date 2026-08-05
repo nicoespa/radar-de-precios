@@ -8,7 +8,13 @@
  *
  * Función pura: mismos datos, misma oración. Se testea sin montar la interfaz.
  */
-import type { CategoryRecord, FilterCatalog, ProvinceRecord } from "@/data/types";
+import type {
+  CategoryRecord,
+  FilterCatalog,
+  Period,
+  ProvinceComparisonRow,
+  ProvinceRecord,
+} from "@/data/types";
 import type { ExplorerState } from "./filters";
 import { formatPercent, formatPeriod, formatPointsLong, joinWithAnd } from "./format";
 
@@ -83,6 +89,34 @@ export function describeSelection({
       ? joinWithAnd(empatados.map((c) => c.categoryName))
       : top.categoryName;
   return `${ventana}, ${nombre} presentó la mayor dispersión de precios ${lugar}, con ${formatPercent(top.value)}.`;
+}
+
+/**
+ * Resumen personal de una jurisdicción, para el módulo «¿Y en tu provincia?»
+ * de la portada. Misma voz y mismo vocabulario que la oración del explorador:
+ * dispersión, promedio nacional, y nunca una promesa de ahorro.
+ */
+export function describeYourProvince(
+  row: Pick<
+    ProvinceComparisonRow,
+    "provinceName" | "dispersionIndex" | "nationalDifference" | "topCategory"
+  >,
+  period: Period,
+): string {
+  const periodo = formatPeriod(period);
+  if (!Number.isFinite(row.dispersionIndex)) {
+    return `En ${periodo} no hay observaciones suficientes para publicar un valor en ${row.provinceName}.`;
+  }
+  const respecto =
+    row.nationalDifference > 0.049
+      ? `${formatPointsLong(row.nationalDifference)} por encima del promedio nacional`
+      : row.nationalDifference < -0.049
+        ? `${formatPointsLong(row.nationalDifference)} por debajo del promedio nacional`
+        : "prácticamente en línea con el promedio nacional";
+  const top = row.topCategory
+    ? ` La categoría con mayor dispersión fue ${row.topCategory.categoryName}: es donde comparar antes de comprar puede ser más relevante.`
+    : "";
+  return `En ${periodo}, ${row.provinceName} registró ${formatPercent(row.dispersionIndex)} de dispersión de precios, ${respecto}.${top}`;
 }
 
 /**

@@ -57,7 +57,7 @@ export default async function ExplorarPage({
   const state = parseExplorerState(await searchParams, catalog);
   const filters = toPriceFilters(state, catalog);
 
-  const [ranking, provinces, series, comparison] = await Promise.all([
+  const [ranking, provinces, series, comparison, datasetMetadata] = await Promise.all([
     repository.getCategoryRanking(filters),
     // El mapa muestra siempre todas las jurisdicciones: filtrar por una sola
     // dejaría un mapa de un color y veintitrés huecos. La provincia elegida se
@@ -68,6 +68,7 @@ export default async function ExplorarPage({
       catalog.provinces.map((p) => p.id),
       { period: state.period, categoryId: state.categoryId ?? undefined },
     ),
+    repository.getMetadata(),
   ]);
 
   const insight = describeSelection({ state, catalog, ranking, provinces });
@@ -78,7 +79,7 @@ export default async function ExplorarPage({
         <div className="pt-10 pb-2 sm:pt-14">
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <p className="versalita text-tinta-suave text-sm">Explorador</p>
-            <DemoBadge compact />
+            {datasetMetadata.isDemoData ? <DemoBadge compact /> : null}
           </div>
           <h1 className="font-editorial text-tinta max-w-3xl text-[2rem] leading-[1.08] font-semibold tracking-[-0.02em] text-balance sm:text-[2.75rem]">
             Explorá el índice por categoría, región y período

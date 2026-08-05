@@ -10,7 +10,7 @@ import {
   hasActiveFilters,
   type ExplorerState,
 } from "@/lib/filters";
-import { WINDOW_LABEL } from "@/lib/repository";
+import { WINDOW_LABEL } from "@/lib/repository/labels";
 import { formatPeriodCapitalized } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";

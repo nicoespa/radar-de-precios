@@ -15,21 +15,31 @@ export const metadata: Metadata = {
 export default async function InformesPage() {
   const reports = await getPriceDataRepository().getReports();
   const [latest, ...rest] = reports;
+  const isDemo = latest?.isDemoData ?? false;
 
   return (
     <Container width="normal">
       <div className="pt-12 pb-4 sm:pt-16">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <p className="versalita text-tinta-suave text-sm">Archivo</p>
-          <DemoBadge />
+          {isDemo ? <DemoBadge /> : null}
         </div>
         <h1 className="font-editorial text-tinta max-w-3xl text-[2.25rem] leading-[1.06] font-semibold tracking-[-0.02em] text-balance sm:text-[3rem]">
           Informes mensuales
         </h1>
         <p className="text-tinta-media mt-5 max-w-2xl text-[1.125rem] leading-relaxed text-pretty">
-          Un informe por período, con el hallazgo principal del mes. Los textos de esta demostración
-          están escritos contra la serie simulada: cada afirmación es verificable en esos datos,
-          pero ninguno de estos informes fue publicado.
+          {isDemo ? (
+            <>
+              Un informe por período, con el hallazgo principal del mes. Los textos de esta
+              demostración están escritos contra la serie simulada: cada afirmación es verificable
+              en esos datos, pero ninguno de estos informes fue publicado.
+            </>
+          ) : (
+            <>
+              Un resumen por período, con el hallazgo principal del mes, generado automáticamente a
+              partir de los datos. El informe editorial de cada mes lo publica el Centro.
+            </>
+          )}
         </p>
       </div>
 

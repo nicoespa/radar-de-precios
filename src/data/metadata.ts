@@ -31,6 +31,11 @@ export const DATASET_METADATA: DatasetMetadata = {
   sourceName: "SEPA",
   sourceFullName: "Sistema Electrónico de Publicidad de Precios Argentinos",
   sourceUrl: "https://datos.produccion.gob.ar/dataset/sepa-precios",
+  /**
+   * Licencia declarada por el dataset «Precios Claros - Base SEPA» en el
+   * portal de datos abiertos de Desarrollo Productivo. Ver docs/FUENTE-SEPA.md.
+   */
+  sourceLicense: "Creative Commons Atribución 4.0 (CC BY 4.0)",
   /** PENDIENTE: confirmar la licencia con la que el Centro republica el derivado. */
   license: "PENDIENTE: definir licencia de republicación",
   updateFrequency: "Mensual, dentro de los primeros veinte días del mes siguiente",

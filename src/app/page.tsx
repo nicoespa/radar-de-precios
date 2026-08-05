@@ -11,6 +11,7 @@ import { GlossaryProvider } from "@/components/ui/glossary";
 import { LatestReportHero } from "@/components/home/latest-report-hero";
 import { MonthlyHighlights } from "@/components/home/monthly-highlights";
 import { HomeRankingSection } from "@/components/home/home-ranking-section";
+import { YourProvinceSection } from "@/components/home/your-province-section";
 import { HomeMapSection } from "@/components/home/home-map-section";
 import { HomeComparisonSection } from "@/components/home/home-comparison-section";
 import { HomeSeriesSection } from "@/components/home/home-series-section";
@@ -105,6 +106,20 @@ export default async function HomePage() {
         width="ancho"
       >
         <MonthlyHighlights highlights={summary.highlights} />
+      </Section>
+
+      <Section
+        id="tu-provincia"
+        eyebrow="Tu provincia"
+        title="¿Y en tu provincia?"
+        lead="Elegila una vez y este bloque queda armado para vos: cómo está, en qué categorías conviene comparar ahí y cómo viene su serie. La elección se guarda sólo en este dispositivo."
+        width="ancho"
+      >
+        <YourProvinceSection
+          provinces={catalog.provinces}
+          rows={comparisonRows}
+          period={period}
+        />
       </Section>
 
       <Section

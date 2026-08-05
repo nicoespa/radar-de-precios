@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { getPriceDataRepository } from "@/lib/repository";
-import { LATEST_PERIOD } from "@/data/series";
-import { DATASET_METADATA } from "@/data/metadata";
 import { PROVINCES_BY_ID } from "@/data/provinces";
 
 /**
@@ -50,12 +48,16 @@ export async function GET(
   }
 
   const repository = getPriceDataRepository();
-  const catalog = await repository.getCatalog();
+  const [catalog, metadata] = await Promise.all([
+    repository.getCatalog(),
+    repository.getMetadata(),
+  ]);
+  const period = catalog.latestPeriod;
 
   const rows = [];
   for (const category of catalog.categories) {
     const provinces = await repository.getProvinceData({
-      period: LATEST_PERIOD,
+      period,
       categoryId: category.id,
     });
     for (const province of provinces) {
@@ -79,22 +81,26 @@ export async function GET(
     }
   }
 
-  const filename = `radar-de-precios_${LATEST_PERIOD}_DEMO`;
+  const filename = `radar-de-precios_${period}${metadata.isDemoData ? "_DEMO" : ""}`;
 
   if (formato === "json") {
     const body = {
-      _aviso:
-        "DATOS DE DEMOSTRACIÓN. Estas cifras son simuladas y no provienen de SEPA. No deben citarse como información del Centro.",
+      _aviso: metadata.isDemoData
+        ? "DATOS DE DEMOSTRACIÓN. Estas cifras son simuladas y no provienen de SEPA. No deben citarse como información del Centro."
+        : "Elaborado a partir de datos abiertos de SEPA (licencia de la fuente: " +
+          metadata.sourceLicense +
+          "). Metodología de agregación provisoria hasta la publicación de la fórmula oficial del Centro.",
       metadata: {
-        fuente: DATASET_METADATA.sourceFullName,
-        fuente_url: DATASET_METADATA.sourceUrl,
-        licencia: DATASET_METADATA.license,
-        periodo: LATEST_PERIOD,
-        actualizado: DATASET_METADATA.lastUpdated,
+        fuente: metadata.sourceFullName,
+        fuente_url: metadata.sourceUrl,
+        licencia_fuente: metadata.sourceLicense,
+        licencia: metadata.license,
+        periodo: period,
+        actualizado: metadata.lastUpdated,
         unidad_de_analisis: "período × jurisdicción × categoría",
-        es_demostracion: true,
+        es_demostracion: metadata.isDemoData,
       },
-      diccionario: DATASET_METADATA.dictionary,
+      diccionario: metadata.dictionary,
       datos: rows,
     };
     return new NextResponse(JSON.stringify(body, null, 2), {
@@ -111,8 +117,9 @@ export async function GET(
   );
   // El aviso viaja dentro del archivo: un CSV se reenvía por correo sin la
   // página que lo explicaba.
-  const notice =
-    "# DATOS DE DEMOSTRACION - cifras simuladas, no provienen de SEPA - no citar como informacion del Centro";
+  const notice = metadata.isDemoData
+    ? "# DATOS DE DEMOSTRACION - cifras simuladas, no provienen de SEPA - no citar como informacion del Centro"
+    : `# Elaborado a partir de datos abiertos de SEPA (${metadata.sourceUrl}) - licencia de la fuente: ${metadata.sourceLicense} - metodologia de agregacion provisoria`;
   const csv = `${notice}\n${header}\n${lines.join("\n")}\n`;
 
   return new NextResponse(`﻿${csv}`, {

@@ -2,8 +2,14 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { getPriceDataRepository } from "@/lib/repository";
-import type { CategoryRecord, ProvinceRecord } from "@/data/types";
+import type {
+  CategoryRecord,
+  Province,
+  ProvinceComparisonRow,
+  ProvinceRecord,
+} from "@/data/types";
 import { CategoryRanking } from "@/components/viz/category-ranking";
+import { YourProvinceSection } from "@/components/home/your-province-section";
 import { ProvinceDetailPanel } from "@/components/viz/province-detail-panel";
 import { MapLegend } from "@/components/viz/map-legend";
 import { AccessibleDataTable } from "@/components/ui/data-table";
@@ -112,6 +118,62 @@ describe("componentes", () => {
       expect(
         screen.getByText(/No hay suficientes observaciones para publicar un valor confiable/),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("YourProvinceSection", () => {
+    let catalogProvinces: Province[];
+    let allRows: ProvinceComparisonRow[];
+
+    beforeAll(async () => {
+      const catalog = await repository.getCatalog();
+      catalogProvinces = catalog.provinces;
+      allRows = await repository.getProvinceComparison(
+        catalogProvinces.map((p) => p.id),
+        {},
+      );
+    });
+
+    it("invita a elegir cuando no hay jurisdicción guardada", () => {
+      window.localStorage.clear();
+      render(
+        <YourProvinceSection provinces={catalogProvinces} rows={allRows} period="2026-07" />,
+      );
+      expect(screen.getByText("Todavía no elegiste una jurisdicción")).toBeInTheDocument();
+    });
+
+    it("arma el resumen al elegir y recuerda la elección en el dispositivo", async () => {
+      window.localStorage.clear();
+      render(
+        <YourProvinceSection provinces={catalogProvinces} rows={allRows} period="2026-07" />,
+      );
+      await userEvent.selectOptions(screen.getByLabelText("Tu jurisdicción"), "cordoba");
+      expect(screen.getByText(/Córdoba registró/)).toBeInTheDocument();
+      expect(screen.getByText(/Dónde conviene comparar en Córdoba/)).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /Explorar Córdoba en detalle/ })).toHaveAttribute(
+        "href",
+        "/explorar?provincia=cordoba",
+      );
+      expect(window.localStorage.getItem("radar-de-precios:mi-jurisdiccion")).toBe("cordoba");
+    });
+
+    it("restaura la elección guardada al volver a entrar", async () => {
+      window.localStorage.setItem("radar-de-precios:mi-jurisdiccion", "salta");
+      render(
+        <YourProvinceSection provinces={catalogProvinces} rows={allRows} period="2026-07" />,
+      );
+      expect(await screen.findByText(/Salta registró/)).toBeInTheDocument();
+    });
+
+    it("permite olvidar la elección", async () => {
+      window.localStorage.setItem("radar-de-precios:mi-jurisdiccion", "salta");
+      render(
+        <YourProvinceSection provinces={catalogProvinces} rows={allRows} period="2026-07" />,
+      );
+      await screen.findByText(/Salta registró/);
+      await userEvent.click(screen.getByRole("button", { name: "Olvidar mi elección" }));
+      expect(screen.getByText("Todavía no elegiste una jurisdicción")).toBeInTheDocument();
+      expect(window.localStorage.getItem("radar-de-precios:mi-jurisdiccion")).toBeNull();
     });
   });
 

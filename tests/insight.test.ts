@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { getPriceDataRepository } from "@/lib/repository";
-import { describeMap, describeSelection } from "@/lib/insight";
+import { describeMap, describeSelection, describeYourProvince } from "@/lib/insight";
 import { defaultExplorerState, parseExplorerState } from "@/lib/filters";
 import type { FilterCatalog } from "@/data/types";
 
@@ -99,6 +99,49 @@ describe("descripción textual del mapa", () => {
     const provinces = await repository.getProvinceData({ categoryId: "frutas-y-verduras" });
     const texto = describeMap(provinces, "Dispersión de precios");
     expect(texto).toContain("Sin observaciones suficientes");
+    expect(texto).toContain("Tierra del Fuego");
+  });
+});
+
+describe("resumen de tu provincia", () => {
+  const repository = getPriceDataRepository();
+
+  it("nombra la jurisdicción, el valor y la relación con el promedio nacional", async () => {
+    const [row] = await repository.getProvinceComparison(["14"], {});
+    const texto = describeYourProvince(row, "2026-07");
+    expect(texto).toMatch(/^En julio de 2026, Córdoba registró \d+,\d% de dispersión de precios/);
+    expect(texto).toContain("promedio nacional");
+    expect(texto).toMatch(/\.$/);
+  });
+
+  it("menciona la categoría donde más conviene comparar", async () => {
+    const [row] = await repository.getProvinceComparison(["02"], {});
+    const texto = describeYourProvince(row, "2026-07");
+    expect(texto).toContain("La categoría con mayor dispersión fue");
+    expect(texto).toContain(row.topCategory!.categoryName);
+  });
+
+  it("no promete ahorro ni usa vocabulario descartado", async () => {
+    const rows = await repository.getProvinceComparison(["02", "14", "58"], {});
+    for (const row of rows) {
+      const texto = describeYourProvince(row, "2026-07").toLowerCase();
+      expect(texto).not.toContain("ahorr");
+      expect(texto).not.toContain("más barato");
+      expect(texto).not.toContain("competencia");
+    }
+  });
+
+  it("avisa cuando no hay observaciones suficientes", () => {
+    const texto = describeYourProvince(
+      {
+        provinceName: "Tierra del Fuego",
+        dispersionIndex: Number.NaN,
+        nationalDifference: Number.NaN,
+        topCategory: null,
+      },
+      "2026-07",
+    );
+    expect(texto).toContain("no hay observaciones suficientes");
     expect(texto).toContain("Tierra del Fuego");
   });
 });

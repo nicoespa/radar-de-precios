@@ -31,7 +31,7 @@ export default async function DatosPage() {
         <div className="pt-12 pb-4 sm:pt-16">
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <p className="versalita text-tinta-suave text-sm">Datos</p>
-            <DemoBadge />
+            {metadataset.isDemoData ? <DemoBadge /> : null}
           </div>
           <h1 className="font-editorial text-tinta max-w-3xl text-[2.25rem] leading-[1.06] font-semibold tracking-[-0.02em] text-balance sm:text-[3rem]">
             Qué hay adentro del índice
@@ -54,8 +54,10 @@ export default async function DatosPage() {
         lead={
           <>
             El agregado se publica al nivel de <strong>período × jurisdicción × categoría</strong>,
-            que es el mismo nivel al que se muestra en el sitio. Los archivos incluyen el aviso de
-            que son datos de demostración adentro del propio archivo.
+            que es el mismo nivel al que se muestra en el sitio.
+            {metadataset.isDemoData
+              ? " Los archivos incluyen el aviso de que son datos de demostración adentro del propio archivo."
+              : " Los archivos declaran la fuente y la licencia adentro del propio archivo."}
           </>
         }
         width="normal"
@@ -126,6 +128,7 @@ export default async function DatosPage() {
               <span className="solo-lectores"> (se abre en una pestaña nueva)</span>
             </a>
           </Row>
+          <Row label="Licencia de la fuente">{metadataset.sourceLicense}</Row>
           <Row label="Geometría del mapa">
             Natural Earth 10m (dominio público) e identificadores oficiales del servicio de
             normalización geográfica de datos.gob.ar
@@ -225,13 +228,26 @@ export default async function DatosPage() {
         width="normal"
       >
         <div className="border-linea bg-marfil-tenue border p-6">
-          <p className="text-tinta-media text-sm leading-relaxed">
-            Mientras el sitio muestre datos de demostración,{" "}
-            <strong className="text-tinta">no corresponde citarlo como fuente</strong>. Las cifras
-            son simuladas y sirven únicamente para mostrar cómo funciona el producto. Cuando se
-            conecte la fuente real, esta sección va a incluir la cita sugerida y el DOI del
-            dataset, si el Centro decide registrarlo.
-          </p>
+          {metadataset.isDemoData ? (
+            <p className="text-tinta-media text-sm leading-relaxed">
+              Mientras el sitio muestre datos de demostración,{" "}
+              <strong className="text-tinta">no corresponde citarlo como fuente</strong>. Las cifras
+              son simuladas y sirven únicamente para mostrar cómo funciona el producto. Cuando se
+              conecte la fuente real, esta sección va a incluir la cita sugerida y el DOI del
+              dataset, si el Centro decide registrarlo.
+            </p>
+          ) : (
+            <p className="text-tinta-media text-sm leading-relaxed">
+              Las cifras se elaboran a partir de {metadataset.sourceFullName} (
+              {metadataset.sourceName}), datos abiertos publicados bajo licencia{" "}
+              {metadataset.sourceLicense}: toda republicación tiene que citar esa fuente.{" "}
+              <strong className="text-tinta">
+                La metodología de agregación de este sitio es provisoria
+              </strong>{" "}
+              hasta que el Centro publique la fórmula oficial del índice; la cita sugerida y el DOI
+              se van a incluir acá cuando eso ocurra.
+            </p>
+          )}
           <p className="text-tinta-suave mt-4 text-sm">
             Para la fuente original, citá directamente a {metadataset.sourceFullName}.
           </p>

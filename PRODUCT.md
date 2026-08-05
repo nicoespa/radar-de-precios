@@ -78,9 +78,11 @@ Todo lo demás del diseño está subordinado a esto.
 
 ## Estado actual
 
-**Demostración funcional con datos simulados.** La arquitectura está lista para la fuente real
-—todo pasa por `PriceDataRepository`— y todos los avisos de «datos de demostración» son
-condicionales a un flag, no texto fijo.
+**Funciona con datos reales de SEPA o con datos simulados**, según `RADAR_FUENTE` (ver
+docs/FUENTE-SEPA.md). El pipeline de ingesta diaria está implementado en `scripts/sepa/`; la
+canasta de productos y la fórmula de agregación son **provisorias hasta que el Centro
+publique la metodología oficial**, y la interfaz lo dice. Todos los avisos de «datos de
+demostración» son condicionales al origen de los datos, no texto fijo.
 
 ## Decisiones pendientes del Centro
 

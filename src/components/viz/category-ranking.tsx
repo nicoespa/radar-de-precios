@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CategoryRecord, TimeWindow } from "@/data/types";
-import { WINDOW_COMPARISON_LABEL } from "@/lib/repository";
+import { WINDOW_COMPARISON_LABEL } from "@/lib/repository/labels";
 import { formatInteger, formatPercent } from "@/lib/format";
 import { SEQUENTIAL_RAMP_HEX } from "@/lib/viz/scales";
 import { ChangeIndicator, LevelBadge } from "@/components/ui/badges";

@@ -16,7 +16,7 @@ import { GLOSSARY } from "@/data/glossary";
 import { DATASET_METADATA } from "@/data/metadata";
 import { PROVINCES, PROVINCES_BY_ID } from "@/data/provinces";
 import { REGIONS, REGIONS_BY_ID } from "@/data/regions";
-import { REPORTS, REPORTS_BY_SLUG } from "@/data/reports";
+import { REPORTS } from "@/data/reports";
 import {
   getAllRecords,
   LAST_UPDATED,
@@ -65,40 +65,54 @@ import type { PriceDataRepository } from "./types";
 
 const WINDOW_MONTHS: Record<TimeWindow, number> = { mes: 1, "6m": 6, "12m": 12 };
 
-/** Etiqueta con la que se nombra la comparación según la ventana elegida. */
-export const WINDOW_COMPARISON_LABEL: Record<TimeWindow, string> = {
-  mes: "vs. mes anterior",
-  "6m": "vs. semestre anterior",
-  "12m": "vs. año anterior",
-};
+export { WINDOW_COMPARISON_LABEL, WINDOW_LABEL } from "./labels";
 
-export const WINDOW_LABEL: Record<TimeWindow, string> = {
-  mes: "Último mes",
-  "6m": "Últimos seis meses",
-  "12m": "Último año",
-};
-
-/** Los `count` períodos que terminan en `endPeriod`, inclusive. */
-function windowPeriods(endPeriod: Period, count: number): Period[] {
-  const end = PERIODS.indexOf(endPeriod);
+/** Los `count` períodos de `periods` que terminan en `endPeriod`, inclusive. */
+function windowPeriods(periods: Period[], endPeriod: Period, count: number): Period[] {
+  const end = periods.indexOf(endPeriod);
   if (end < 0) return [];
-  return PERIODS.slice(Math.max(0, end - count + 1), end + 1);
+  return periods.slice(Math.max(0, end - count + 1), end + 1);
 }
 
 /** Ventana inmediatamente anterior, del mismo largo. Para calcular variación. */
-function previousWindowPeriods(endPeriod: Period, count: number): Period[] {
-  const end = PERIODS.indexOf(endPeriod);
+function previousWindowPeriods(periods: Period[], endPeriod: Period, count: number): Period[] {
+  const end = periods.indexOf(endPeriod);
   if (end < 0) return [];
   const start = end - count + 1;
-  return PERIODS.slice(Math.max(0, start - count), Math.max(0, start));
+  return periods.slice(Math.max(0, start - count), Math.max(0, start));
 }
 
 function resolveWindow(filters: PriceFilters): TimeWindow {
   return filters.window ?? "mes";
 }
 
-function resolvePeriod(filters: PriceFilters): Period {
-  return filters.period && PERIODS.includes(filters.period) ? filters.period : LATEST_PERIOD;
+/**
+ * Conjunto de datos sobre el que trabaja el repositorio.
+ *
+ * Toda la agregación de esta clase es independiente del origen: lo único que
+ * cambia entre los datos simulados y los reales de SEPA es este paquete.
+ */
+export type RepositoryDataset = {
+  records: PriceIndexRecord[];
+  /** Períodos disponibles, en orden ascendente. */
+  periods: Period[];
+  latestPeriod: Period;
+  lastUpdated: string;
+  nextUpdate: string;
+  isDemoData: boolean;
+  reports: Report[];
+};
+
+function simulatedDataset(): RepositoryDataset {
+  return {
+    records: getAllRecords(),
+    periods: PERIODS,
+    latestPeriod: LATEST_PERIOD,
+    lastUpdated: LAST_UPDATED,
+    nextUpdate: NEXT_UPDATE,
+    isDemoData: true,
+    reports: REPORTS,
+  };
 }
 
 /**
@@ -163,7 +177,29 @@ function matchesScope(record: PriceIndexRecord, filters: PriceFilters): boolean 
 }
 
 export class MockPriceDataRepository implements PriceDataRepository {
-  private records = getAllRecords();
+  protected records: PriceIndexRecord[];
+  protected periods: Period[];
+  protected latestPeriod: Period;
+  protected lastUpdated: string;
+  protected nextUpdate: string;
+  protected isDemoData: boolean;
+  protected reports: Report[];
+
+  constructor(dataset: RepositoryDataset = simulatedDataset()) {
+    this.records = dataset.records;
+    this.periods = dataset.periods;
+    this.latestPeriod = dataset.latestPeriod;
+    this.lastUpdated = dataset.lastUpdated;
+    this.nextUpdate = dataset.nextUpdate;
+    this.isDemoData = dataset.isDemoData;
+    this.reports = dataset.reports;
+  }
+
+  protected resolvePeriod(filters: PriceFilters): Period {
+    return filters.period && this.periods.includes(filters.period)
+      ? filters.period
+      : this.latestPeriod;
+  }
 
   /* -------------------------------------------------------------------- */
   /* Catálogo                                                              */
@@ -171,12 +207,12 @@ export class MockPriceDataRepository implements PriceDataRepository {
 
   async getCatalog(): Promise<FilterCatalog> {
     return {
-      periods: [...PERIODS].reverse(),
+      periods: [...this.periods].reverse(),
       provinces: PROVINCES,
       regions: REGIONS,
       categories: CATEGORIES,
       metrics: METRICS,
-      latestPeriod: LATEST_PERIOD,
+      latestPeriod: this.latestPeriod,
     };
   }
 
@@ -185,11 +221,11 @@ export class MockPriceDataRepository implements PriceDataRepository {
   /* -------------------------------------------------------------------- */
 
   async getCategoryRanking(filters: PriceFilters): Promise<CategoryRecord[]> {
-    const period = resolvePeriod(filters);
+    const period = this.resolvePeriod(filters);
     const window = resolveWindow(filters);
     const months = WINDOW_MONTHS[window];
-    const current = windowPeriods(period, months);
-    const previous = previousWindowPeriods(period, months);
+    const current = windowPeriods(this.periods, period, months);
+    const previous = previousWindowPeriods(this.periods, period, months);
 
     const scoped = this.records.filter((r) => matchesScope(r, filters));
     const byCategory = groupBy(scoped, (r) => r.categoryId);
@@ -207,8 +243,8 @@ export class MockPriceDataRepository implements PriceDataRepository {
      */
     const historical: number[] = [];
     for (const [, cells] of byCategory) {
-      for (const end of PERIODS.slice(months - 1)) {
-        const periodsInWindow = new Set(windowPeriods(end, months));
+      for (const end of this.periods.slice(months - 1)) {
+        const periodsInWindow = new Set(windowPeriods(this.periods, end, months));
         const v = aggregateDispersion(cells.filter((r) => periodsInWindow.has(r.period)));
         // Se clasifica contra los valores publicados, redondeados a un decimal.
         // Si se comparara la precisión interna, dos celdas que muestran 2,6%
@@ -267,11 +303,11 @@ export class MockPriceDataRepository implements PriceDataRepository {
   /* -------------------------------------------------------------------- */
 
   async getProvinceData(filters: PriceFilters): Promise<ProvinceRecord[]> {
-    const period = resolvePeriod(filters);
+    const period = this.resolvePeriod(filters);
     const window = resolveWindow(filters);
     const months = WINDOW_MONTHS[window];
-    const current = windowPeriods(period, months);
-    const previous = previousWindowPeriods(period, months);
+    const current = windowPeriods(this.periods, period, months);
+    const previous = previousWindowPeriods(this.periods, period, months);
     const metric = resolveMetric(filters.metric);
     const categoryId = filters.categoryId;
 
@@ -289,7 +325,7 @@ export class MockPriceDataRepository implements PriceDataRepository {
      * comparar hoy, sin volverla un ranking del mes que cambie de sentido
      * cada treinta días.
      */
-    const referencePeriods = new Set(windowPeriods(period, 12));
+    const referencePeriods = new Set(windowPeriods(this.periods, period, 12));
     const scopedForHistory = this.records.filter((r) => inCategory(r) && referencePeriods.has(r.period));
     const historical: number[] = [];
     for (const [, cells] of groupBy(scopedForHistory, (r) => `${r.period}|${r.provinceId}`)) {
@@ -369,7 +405,7 @@ export class MockPriceDataRepository implements PriceDataRepository {
         productsCount: latestCells.reduce((s, r) => s + r.productsCount, 0),
         observationsCount: observations,
         confidenceLevel: confidence,
-        updatedAt: LAST_UPDATED,
+        updatedAt: this.lastUpdated,
       } satisfies ProvinceRecord;
     });
   }
@@ -380,11 +416,11 @@ export class MockPriceDataRepository implements PriceDataRepository {
 
   async getHistoricalSeries(filters: PriceFilters): Promise<HistoricalSeries> {
     const window = resolveWindow(filters);
-    const period = resolvePeriod(filters);
+    const period = this.resolvePeriod(filters);
     // «Últimos seis meses» son seis variaciones mensuales, o sea siete puntos.
     // Sin ese punto extra la frase generada mentiría por un mes.
-    const months = window === "mes" ? PERIODS.length : WINDOW_MONTHS[window] + 1;
-    const periods = windowPeriods(period, Math.max(months, 6));
+    const months = window === "mes" ? this.periods.length : WINDOW_MONTHS[window] + 1;
+    const periods = windowPeriods(this.periods, period, Math.max(months, 6));
 
     const category = filters.categoryId ? CATEGORIES_BY_ID.get(filters.categoryId) : undefined;
     const province = filters.provinceId ? PROVINCES_BY_ID.get(filters.provinceId) : undefined;
@@ -453,10 +489,10 @@ export class MockPriceDataRepository implements PriceDataRepository {
     provinceIds: string[],
     filters: PriceFilters,
   ): Promise<ProvinceComparisonRow[]> {
-    const period = resolvePeriod(filters);
+    const period = this.resolvePeriod(filters);
     const provinceRecords = await this.getProvinceData({ ...filters, period, provinceId: undefined });
     const byId = new Map(provinceRecords.map((r) => [r.provinceId, r]));
-    const seriesPeriods = windowPeriods(period, 12);
+    const seriesPeriods = windowPeriods(this.periods, period, 12);
 
     return provinceIds
       .map((id) => {
@@ -510,20 +546,28 @@ export class MockPriceDataRepository implements PriceDataRepository {
   /* -------------------------------------------------------------------- */
 
   async getLatestSummary(): Promise<LatestSummary> {
-    const categories = await this.getCategoryRanking({ period: LATEST_PERIOD, window: "mes" });
+    const categories = await this.getCategoryRanking({ period: this.latestPeriod, window: "mes" });
     const top = categories[0];
     const bottom = categories[categories.length - 1];
     const spread = round1(top.value - bottom.value);
 
-    const latestCells = this.records.filter((r) => r.period === LATEST_PERIOD);
+    const latestCells = this.records.filter((r) => r.period === this.latestPeriod);
     const national = round1(aggregateDispersion(latestCells));
-    const previousPeriod = PERIODS[PERIODS.length - 2];
+    const previousPeriod = this.periods[this.periods.length - 2];
     const previousNational = round1(
       aggregateDispersion(this.records.filter((r) => r.period === previousPeriod)),
     );
 
     const aboveAverage = categories.filter((c) => c.value > national);
-    const sparkline = windowPeriods(LATEST_PERIOD, 12).map((p) => ({
+
+    // La afirmación «el más alto de la serie» sólo se publica si es cierta:
+    // se compara contra el valor nacional de la categoría en cada período.
+    const ofTopCategory = this.records.filter((r) => r.categoryId === top.categoryId);
+    const topIsSeriesMax = this.periods.every((p) => {
+      const value = aggregateDispersion(ofTopCategory.filter((r) => r.period === p));
+      return !Number.isFinite(value) || round1(value) <= top.value;
+    });
+    const sparkline = windowPeriods(this.periods, this.latestPeriod, 12).map((p) => ({
       period: p,
       value: round1(aggregateDispersion(this.records.filter((r) => r.period === p))),
     }));
@@ -533,9 +577,11 @@ export class MockPriceDataRepository implements PriceDataRepository {
         id: "categoria-lider",
         headline: `${top.categoryName} es la categoría donde más vale la pena comparar.`,
         value: formatPercent(top.value),
-        interpretation: `Es el valor más alto entre las ${categories.length} categorías analizadas y también el más alto que registró esta categoría en la serie.`,
+        interpretation: topIsSeriesMax
+          ? `Es el valor más alto entre las ${categories.length} categorías analizadas y también el más alto que registró esta categoría en la serie.`
+          : `Es el valor más alto entre las ${categories.length} categorías analizadas en el período.`,
         glossary: ["dispersion"],
-        href: `/explorar?periodo=${LATEST_PERIOD}&categoria=${top.categoryId}&vista=ranking`,
+        href: `/explorar?periodo=${this.latestPeriod}&categoria=${top.categoryId}&vista=ranking`,
       },
       {
         id: "brecha",
@@ -556,22 +602,24 @@ export class MockPriceDataRepository implements PriceDataRepository {
           aboveAverage.length
         } de ${categories.length} categorías quedaron por encima.`,
         glossary: ["promedio-nacional"],
-        href: `/explorar?periodo=${LATEST_PERIOD}&categoria=${(aboveAverage[1] ?? top).categoryId}&vista=evolucion`,
+        href: `/explorar?periodo=${this.latestPeriod}&categoria=${(aboveAverage[1] ?? top).categoryId}&vista=evolucion`,
       },
     ];
 
     return {
-      period: LATEST_PERIOD,
-      updatedAt: LAST_UPDATED,
+      period: this.latestPeriod,
+      updatedAt: this.lastUpdated,
       nationalDispersion: national,
-      nationalMonthlyChange: round1(national - previousNational),
+      nationalMonthlyChange: Number.isFinite(previousNational)
+        ? round1(national - previousNational)
+        : 0,
       categories,
       highlights,
       spread,
       topCategory: top,
       bottomCategory: bottom,
       sparkline,
-      isDemoData: true,
+      isDemoData: this.isDemoData,
     };
   }
 
@@ -580,7 +628,7 @@ export class MockPriceDataRepository implements PriceDataRepository {
   /* -------------------------------------------------------------------- */
 
   async getCoverage(): Promise<CoverageSummary> {
-    const latest = this.records.filter((r) => r.period === LATEST_PERIOD);
+    const latest = this.records.filter((r) => r.period === this.latestPeriod);
 
     const byProvince = PROVINCES.map((province) => {
       const cells = latest.filter((r) => r.provinceId === province.id);
@@ -601,31 +649,36 @@ export class MockPriceDataRepository implements PriceDataRepository {
     });
 
     return {
-      period: LATEST_PERIOD,
-      updatedAt: LAST_UPDATED,
-      firstPeriod: PERIODS[0],
-      lastPeriod: LATEST_PERIOD,
-      periodsCount: PERIODS.length,
+      period: this.latestPeriod,
+      updatedAt: this.lastUpdated,
+      firstPeriod: this.periods[0],
+      lastPeriod: this.latestPeriod,
+      periodsCount: this.periods.length,
       observationsCount: latest.reduce((s, r) => s + r.observationsCount, 0),
       productsCount: byProvince.reduce((s, p) => s + p.productsCount, 0),
       storesCount: byProvince.reduce((s, p) => s + p.storesCount, 0),
       provincesCount: PROVINCES.length,
       categoriesCount: CATEGORIES.length,
-      isDemoData: true,
+      isDemoData: this.isDemoData,
       byProvince,
     };
   }
 
   async getReports(): Promise<Report[]> {
-    return [...REPORTS].sort((a, b) => b.period.localeCompare(a.period));
+    return [...this.reports].sort((a, b) => b.period.localeCompare(a.period));
   }
 
   async getReport(slug: string): Promise<Report | null> {
-    return REPORTS_BY_SLUG.get(slug) ?? null;
+    return this.reports.find((r) => r.slug === slug) ?? null;
   }
 
   async getMetadata(): Promise<DatasetMetadata> {
-    return { ...DATASET_METADATA, lastUpdated: LAST_UPDATED, nextUpdate: NEXT_UPDATE };
+    return {
+      ...DATASET_METADATA,
+      lastUpdated: this.lastUpdated,
+      nextUpdate: this.nextUpdate,
+      isDemoData: this.isDemoData,
+    };
   }
 
   async getGlossary(): Promise<GlossaryTerm[]> {

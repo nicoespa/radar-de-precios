@@ -219,23 +219,26 @@ export function ProvinceComparison({
 }
 
 /** Minigráfico de doce meses. Decorativo para el lector visual, descrito para el resto. */
-function Sparkline({
+export function Sparkline({
   points,
   color,
   dash,
   label,
+  width = 200,
 }: {
   points: { period: string; value: number }[];
   color: string;
   dash?: string;
   label: string;
+  /** Ancho del `viewBox`. Conviene acercarlo al ancho real del contenedor. */
+  width?: number;
 }) {
   const values = points.map((p) => p.value).filter(Number.isFinite);
   if (values.length < 2) return null;
   const min = Math.min(...values);
   const max = Math.max(...values);
   const span = max - min || 1;
-  const w = 200;
+  const w = width;
   const h = 44;
   const d = points
     .map((point, index) => {
@@ -248,6 +251,7 @@ function Sparkline({
   return (
     <svg
       viewBox={`0 0 ${w} ${h}`}
+      preserveAspectRatio="xMinYMid meet"
       className="mt-4 h-11 w-full"
       role="img"
       aria-label={`${label}. De ${formatPercent(values[0])} a ${formatPercent(values[values.length - 1])}.`}

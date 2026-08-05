@@ -92,7 +92,7 @@ export default async function InformePage({ params }: { params: Promise<{ slug: 
             <p className="versalita text-tinta-suave text-sm">
               {formatPeriodCapitalized(report.period)}
             </p>
-            <DemoBadge compact />
+            {report.isDemoData ? <DemoBadge compact /> : null}
           </div>
 
           <h1 className="font-editorial text-tinta text-[2.125rem] leading-[1.08] font-semibold tracking-[-0.02em] text-balance sm:text-[2.75rem]">

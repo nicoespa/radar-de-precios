@@ -1,0 +1,1525 @@
+{
+ "fecha": "2026-08-01",
+ "generadoEl": "2026-08-05T14:08:06.837Z",
+ "estadisticas": {
+  "descartadas": 107,
+  "sinProvincia": 36,
+  "sinPrecio": 1385,
+  "filas": 10364387,
+  "enCanasta": 2407631
+ },
+ "celdas": [
+  {
+   "provinceId": "02",
+   "categoryId": "almacen",
+   "dispersion": 5.3,
+   "productos": 637,
+   "sucursales": 534,
+   "observaciones": 113085,
+   "nivelPrecios": 100
+  },
+  {
+   "provinceId": "06",
+   "categoryId": "almacen",
+   "dispersion": 6.2,
+   "productos": 836,
+   "sucursales": 481,
+   "observaciones": 127479,
+   "nivelPrecios": 100
+  },
+  {
+   "provinceId": "82",
+   "categoryId": "almacen",
+   "dispersion": 8.3,
+   "productos": 370,
+   "sucursales": 35,
+   "observaciones": 11496,
+   "nivelPrecios": 101
+  },
+  {
+   "provinceId": "02",
+   "categoryId": "lacteos",
+   "dispersion": 3.8,
+   "productos": 744,
+   "sucursales": 516,
+   "observaciones": 135822,
+   "nivelPrecios": 99.4
+  },
+  {
+   "provinceId": "06",
+   "categoryId": "lacteos",
+   "dispersion": 5.1,
+   "productos": 934,
+   "sucursales": 462,
+   "observaciones": 137960,
+   "nivelPrecios": 99.6
+  },
+  {
+   "provinceId": "82",
+   "categoryId": "lacteos",
+   "dispersion": 5.3,
+   "productos": 418,
+   "sucursales": 30,
+   "observaciones": 11962,
+   "nivelPrecios": 100.9
+  },
+  {
+   "provinceId": "02",
+   "categoryId": "bebidas",
+   "dispersion": 3.7,
+   "productos": 1545,
+   "sucursales": 516,
+   "observaciones": 235919,
+   "nivelPrecios": 101
+  },
+  {
+   "provinceId": "06",
+   "categoryId": "bebidas",
+   "dispersion": 5.7,
+   "productos": 1904,
+   "sucursales": 462,
+   "observaciones": 247549,
+   "nivelPrecios": 100.6
+  },
+  {
+   "provinceId": "82",
+   "categoryId": "bebidas",
+   "dispersion": 3.7,
+   "productos": 900,
+   "sucursales": 30,
+   "observaciones": 22973,
+   "nivelPrecios": 100.3
+  },
+  {
+   "provinceId": "30",
+   "categoryId": "lacteos",
+   "dispersion": 4.4,
+   "productos": 517,
+   "sucursales": 23,
+   "observaciones": 7289,
+   "nivelPrecios": 98.5
+  },
+  {
+   "provinceId": "50",
+   "categoryId": "bebidas",
+   "dispersion": 3.7,
+   "productos": 1215,
+   "sucursales": 68,
+   "observaciones": 39978,
+   "nivelPrecios": 99.5
+  },
+  {
+   "provinceId": "02",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 5.1,
+   "productos": 764,
+   "sucursales": 499,
+   "observaciones": 88163,
+   "nivelPrecios": 99.5
+  },
+  {
+   "provinceId": "06",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 6.8,
+   "productos": 856,
+   "sucursales": 444,
+   "observaciones": 104883,
+   "nivelPrecios": 99
+  },
+  {
+   "provinceId": "58",
+   "categoryId": "lacteos",
+   "dispersion": 4.3,
+   "productos": 367,
+   "sucursales": 60,
+   "observaciones": 18123,
+   "nivelPrecios": 103.7
+  },
+  {
+   "provinceId": "58",
+   "categoryId": "almacen",
+   "dispersion": 7.8,
+   "productos": 328,
+   "sucursales": 60,
+   "observaciones": 15380,
+   "nivelPrecios": 105.1
+  },
+  {
+   "provinceId": "02",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 4.5,
+   "productos": 206,
+   "sucursales": 539,
+   "observaciones": 27066,
+   "nivelPrecios": 99.4
+  },
+  {
+   "provinceId": "06",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 4.9,
+   "productos": 320,
+   "sucursales": 483,
+   "observaciones": 32913,
+   "nivelPrecios": 99.3
+  },
+  {
+   "provinceId": "82",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 7.3,
+   "productos": 77,
+   "sucursales": 37,
+   "observaciones": 2751,
+   "nivelPrecios": 100.4
+  },
+  {
+   "provinceId": "58",
+   "categoryId": "bebidas",
+   "dispersion": 4.4,
+   "productos": 822,
+   "sucursales": 60,
+   "observaciones": 26078,
+   "nivelPrecios": 104
+  },
+  {
+   "provinceId": "58",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 5.3,
+   "productos": 80,
+   "sucursales": 60,
+   "observaciones": 3544,
+   "nivelPrecios": 103.6
+  },
+  {
+   "provinceId": "82",
+   "categoryId": "carnes",
+   "dispersion": 4.7,
+   "productos": 93,
+   "sucursales": 30,
+   "observaciones": 2492,
+   "nivelPrecios": 100.2
+  },
+  {
+   "provinceId": "02",
+   "categoryId": "carnes",
+   "dispersion": 3.8,
+   "productos": 180,
+   "sucursales": 516,
+   "observaciones": 20005,
+   "nivelPrecios": 99.2
+  },
+  {
+   "provinceId": "06",
+   "categoryId": "carnes",
+   "dispersion": 3.5,
+   "productos": 320,
+   "sucursales": 462,
+   "observaciones": 29344,
+   "nivelPrecios": 99.3
+  },
+  {
+   "provinceId": "58",
+   "categoryId": "carnes",
+   "dispersion": 5.5,
+   "productos": 85,
+   "sucursales": 60,
+   "observaciones": 3034,
+   "nivelPrecios": 103.4
+  },
+  {
+   "provinceId": "30",
+   "categoryId": "bebidas",
+   "dispersion": 3.7,
+   "productos": 962,
+   "sucursales": 23,
+   "observaciones": 13112,
+   "nivelPrecios": 98.8
+  },
+  {
+   "provinceId": "50",
+   "categoryId": "almacen",
+   "dispersion": 5.7,
+   "productos": 525,
+   "sucursales": 68,
+   "observaciones": 17333,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "50",
+   "categoryId": "lacteos",
+   "dispersion": 4.9,
+   "productos": 602,
+   "sucursales": 68,
+   "observaciones": 15233,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "82",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 5.7,
+   "productos": 432,
+   "sucursales": 30,
+   "observaciones": 12478,
+   "nivelPrecios": 101.3
+  },
+  {
+   "provinceId": "30",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 4.4,
+   "productos": 100,
+   "sucursales": 23,
+   "observaciones": 1649,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "50",
+   "categoryId": "carnes",
+   "dispersion": 3.9,
+   "productos": 138,
+   "sucursales": 68,
+   "observaciones": 3851,
+   "nivelPrecios": 99.2
+  },
+  {
+   "provinceId": "50",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 3.5,
+   "productos": 134,
+   "sucursales": 68,
+   "observaciones": 4446,
+   "nivelPrecios": 98.1
+  },
+  {
+   "provinceId": "02",
+   "categoryId": "panificados",
+   "dispersion": 4.2,
+   "productos": 491,
+   "sucursales": 516,
+   "observaciones": 89254,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "06",
+   "categoryId": "panificados",
+   "dispersion": 4.9,
+   "productos": 537,
+   "sucursales": 462,
+   "observaciones": 72395,
+   "nivelPrecios": 99.6
+  },
+  {
+   "provinceId": "82",
+   "categoryId": "panificados",
+   "dispersion": 5.9,
+   "productos": 216,
+   "sucursales": 30,
+   "observaciones": 6893,
+   "nivelPrecios": 100.1
+  },
+  {
+   "provinceId": "30",
+   "categoryId": "almacen",
+   "dispersion": 5.1,
+   "productos": 447,
+   "sucursales": 23,
+   "observaciones": 7399,
+   "nivelPrecios": 97.6
+  },
+  {
+   "provinceId": "30",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 6,
+   "productos": 585,
+   "sucursales": 23,
+   "observaciones": 6976,
+   "nivelPrecios": 97.3
+  },
+  {
+   "provinceId": "58",
+   "categoryId": "panificados",
+   "dispersion": 5.2,
+   "productos": 181,
+   "sucursales": 60,
+   "observaciones": 7833,
+   "nivelPrecios": 103.9
+  },
+  {
+   "provinceId": "30",
+   "categoryId": "carnes",
+   "dispersion": 3.7,
+   "productos": 125,
+   "sucursales": 23,
+   "observaciones": 1812,
+   "nivelPrecios": 98.6
+  },
+  {
+   "provinceId": "50",
+   "categoryId": "panificados",
+   "dispersion": 4.1,
+   "productos": 407,
+   "sucursales": 68,
+   "observaciones": 12529,
+   "nivelPrecios": 98.3
+  },
+  {
+   "provinceId": "50",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 5.7,
+   "productos": 672,
+   "sucursales": 68,
+   "observaciones": 13836,
+   "nivelPrecios": 97.6
+  },
+  {
+   "provinceId": "58",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 5.6,
+   "productos": 384,
+   "sucursales": 60,
+   "observaciones": 13127,
+   "nivelPrecios": 105.3
+  },
+  {
+   "provinceId": "30",
+   "categoryId": "panificados",
+   "dispersion": 4.1,
+   "productos": 335,
+   "sucursales": 23,
+   "observaciones": 5272,
+   "nivelPrecios": 97.9
+  },
+  {
+   "provinceId": "42",
+   "categoryId": "almacen",
+   "dispersion": 3.9,
+   "productos": 192,
+   "sucursales": 20,
+   "observaciones": 4824,
+   "nivelPrecios": 103.5
+  },
+  {
+   "provinceId": "42",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 3.7,
+   "productos": 130,
+   "sucursales": 20,
+   "observaciones": 4458,
+   "nivelPrecios": 104
+  },
+  {
+   "provinceId": "42",
+   "categoryId": "bebidas",
+   "dispersion": 3.3,
+   "productos": 374,
+   "sucursales": 20,
+   "observaciones": 7679,
+   "nivelPrecios": 101
+  },
+  {
+   "provinceId": "42",
+   "categoryId": "lacteos",
+   "dispersion": 2.3,
+   "productos": 213,
+   "sucursales": 20,
+   "observaciones": 5430,
+   "nivelPrecios": 102.6
+  },
+  {
+   "provinceId": "42",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 2.9,
+   "productos": 20,
+   "sucursales": 20,
+   "observaciones": 1258,
+   "nivelPrecios": 101.8
+  },
+  {
+   "provinceId": "42",
+   "categoryId": "carnes",
+   "dispersion": 3.9,
+   "productos": 25,
+   "sucursales": 20,
+   "observaciones": 1140,
+   "nivelPrecios": 101.3
+  },
+  {
+   "provinceId": "42",
+   "categoryId": "panificados",
+   "dispersion": 4.9,
+   "productos": 107,
+   "sucursales": 20,
+   "observaciones": 2776,
+   "nivelPrecios": 102.2
+  },
+  {
+   "provinceId": "62",
+   "categoryId": "almacen",
+   "dispersion": 9.2,
+   "productos": 192,
+   "sucursales": 65,
+   "observaciones": 16082,
+   "nivelPrecios": 103.5
+  },
+  {
+   "provinceId": "62",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 7,
+   "productos": 193,
+   "sucursales": 65,
+   "observaciones": 14262,
+   "nivelPrecios": 104.2
+  },
+  {
+   "provinceId": "62",
+   "categoryId": "bebidas",
+   "dispersion": 4.1,
+   "productos": 397,
+   "sucursales": 65,
+   "observaciones": 26555,
+   "nivelPrecios": 102.7
+  },
+  {
+   "provinceId": "62",
+   "categoryId": "lacteos",
+   "dispersion": 4.7,
+   "productos": 205,
+   "sucursales": 65,
+   "observaciones": 18921,
+   "nivelPrecios": 104
+  },
+  {
+   "provinceId": "62",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 5.7,
+   "productos": 34,
+   "sucursales": 65,
+   "observaciones": 3902,
+   "nivelPrecios": 103.4
+  },
+  {
+   "provinceId": "62",
+   "categoryId": "carnes",
+   "dispersion": 6.3,
+   "productos": 40,
+   "sucursales": 65,
+   "observaciones": 3194,
+   "nivelPrecios": 103.1
+  },
+  {
+   "provinceId": "62",
+   "categoryId": "panificados",
+   "dispersion": 5.7,
+   "productos": 88,
+   "sucursales": 65,
+   "observaciones": 8355,
+   "nivelPrecios": 103.6
+  },
+  {
+   "provinceId": "26",
+   "categoryId": "almacen",
+   "dispersion": 7.9,
+   "productos": 331,
+   "sucursales": 45,
+   "observaciones": 12881,
+   "nivelPrecios": 105.8
+  },
+  {
+   "provinceId": "26",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 6.1,
+   "productos": 400,
+   "sucursales": 45,
+   "observaciones": 13287,
+   "nivelPrecios": 106.3
+  },
+  {
+   "provinceId": "26",
+   "categoryId": "bebidas",
+   "dispersion": 4.2,
+   "productos": 812,
+   "sucursales": 45,
+   "observaciones": 22177,
+   "nivelPrecios": 103.7
+  },
+  {
+   "provinceId": "26",
+   "categoryId": "lacteos",
+   "dispersion": 5.3,
+   "productos": 387,
+   "sucursales": 45,
+   "observaciones": 14142,
+   "nivelPrecios": 105.9
+  },
+  {
+   "provinceId": "26",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 4.4,
+   "productos": 72,
+   "sucursales": 45,
+   "observaciones": 3078,
+   "nivelPrecios": 104.6
+  },
+  {
+   "provinceId": "26",
+   "categoryId": "carnes",
+   "dispersion": 5.7,
+   "productos": 81,
+   "sucursales": 45,
+   "observaciones": 2841,
+   "nivelPrecios": 104
+  },
+  {
+   "provinceId": "26",
+   "categoryId": "panificados",
+   "dispersion": 6,
+   "productos": 228,
+   "sucursales": 45,
+   "observaciones": 8448,
+   "nivelPrecios": 104.9
+  },
+  {
+   "provinceId": "14",
+   "categoryId": "almacen",
+   "dispersion": 6.9,
+   "productos": 500,
+   "sucursales": 126,
+   "observaciones": 26371,
+   "nivelPrecios": 99.5
+  },
+  {
+   "provinceId": "14",
+   "categoryId": "bebidas",
+   "dispersion": 4.4,
+   "productos": 1209,
+   "sucursales": 120,
+   "observaciones": 55737,
+   "nivelPrecios": 99.8
+  },
+  {
+   "provinceId": "14",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 6.7,
+   "productos": 492,
+   "sucursales": 120,
+   "observaciones": 19370,
+   "nivelPrecios": 99.2
+  },
+  {
+   "provinceId": "14",
+   "categoryId": "lacteos",
+   "dispersion": 4.9,
+   "productos": 614,
+   "sucursales": 120,
+   "observaciones": 27271,
+   "nivelPrecios": 97.9
+  },
+  {
+   "provinceId": "14",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 5,
+   "productos": 138,
+   "sucursales": 123,
+   "observaciones": 6703,
+   "nivelPrecios": 99.4
+  },
+  {
+   "provinceId": "14",
+   "categoryId": "carnes",
+   "dispersion": 4.7,
+   "productos": 129,
+   "sucursales": 120,
+   "observaciones": 5487,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "14",
+   "categoryId": "panificados",
+   "dispersion": 5.7,
+   "productos": 379,
+   "sucursales": 120,
+   "observaciones": 19851,
+   "nivelPrecios": 98.4
+  },
+  {
+   "provinceId": "90",
+   "categoryId": "carnes",
+   "dispersion": 5.3,
+   "productos": 85,
+   "sucursales": 23,
+   "observaciones": 2043,
+   "nivelPrecios": 99.8
+  },
+  {
+   "provinceId": "66",
+   "categoryId": "carnes",
+   "dispersion": 5.5,
+   "productos": 66,
+   "sucursales": 21,
+   "observaciones": 1773,
+   "nivelPrecios": 99
+  },
+  {
+   "provinceId": "18",
+   "categoryId": "carnes",
+   "dispersion": 4.9,
+   "productos": 64,
+   "sucursales": 9,
+   "observaciones": 915,
+   "nivelPrecios": 99.3
+  },
+  {
+   "provinceId": "22",
+   "categoryId": "carnes",
+   "dispersion": 7.4,
+   "productos": 35,
+   "sucursales": 5,
+   "observaciones": 484,
+   "nivelPrecios": 99
+  },
+  {
+   "provinceId": "38",
+   "categoryId": "carnes",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 6,
+   "observaciones": 459,
+   "nivelPrecios": 100.7
+  },
+  {
+   "provinceId": "46",
+   "categoryId": "lacteos",
+   "dispersion": 4.4,
+   "productos": 16,
+   "sucursales": 4,
+   "observaciones": 948,
+   "nivelPrecios": 98.3
+  },
+  {
+   "provinceId": "74",
+   "categoryId": "lacteos",
+   "dispersion": 1.7,
+   "productos": 136,
+   "sucursales": 7,
+   "observaciones": 1894,
+   "nivelPrecios": 98.4
+  },
+  {
+   "provinceId": "66",
+   "categoryId": "lacteos",
+   "dispersion": 6.9,
+   "productos": 329,
+   "sucursales": 21,
+   "observaciones": 5633,
+   "nivelPrecios": 97.1
+  },
+  {
+   "provinceId": "70",
+   "categoryId": "lacteos",
+   "dispersion": 4.6,
+   "productos": 128,
+   "sucursales": 14,
+   "observaciones": 2944,
+   "nivelPrecios": 97.2
+  },
+  {
+   "provinceId": "38",
+   "categoryId": "lacteos",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 6,
+   "observaciones": 887,
+   "nivelPrecios": 98.1
+  },
+  {
+   "provinceId": "86",
+   "categoryId": "lacteos",
+   "dispersion": 6.7,
+   "productos": 15,
+   "sucursales": 6,
+   "observaciones": 1344,
+   "nivelPrecios": 96.1
+  },
+  {
+   "provinceId": "90",
+   "categoryId": "lacteos",
+   "dispersion": 5,
+   "productos": 406,
+   "sucursales": 23,
+   "observaciones": 6235,
+   "nivelPrecios": 98
+  },
+  {
+   "provinceId": "10",
+   "categoryId": "lacteos",
+   "dispersion": 3.8,
+   "productos": 394,
+   "sucursales": 8,
+   "observaciones": 2421,
+   "nivelPrecios": 97.5
+  },
+  {
+   "provinceId": "38",
+   "categoryId": "panificados",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 5,
+   "observaciones": 573,
+   "nivelPrecios": 99.9
+  },
+  {
+   "provinceId": "10",
+   "categoryId": "panificados",
+   "dispersion": 3.8,
+   "productos": 271,
+   "sucursales": 8,
+   "observaciones": 1814,
+   "nivelPrecios": 98.2
+  },
+  {
+   "provinceId": "66",
+   "categoryId": "panificados",
+   "dispersion": 7.1,
+   "productos": 196,
+   "sucursales": 21,
+   "observaciones": 3883,
+   "nivelPrecios": 98
+  },
+  {
+   "provinceId": "90",
+   "categoryId": "panificados",
+   "dispersion": 5.3,
+   "productos": 228,
+   "sucursales": 23,
+   "observaciones": 4494,
+   "nivelPrecios": 99.8
+  },
+  {
+   "provinceId": "70",
+   "categoryId": "panificados",
+   "dispersion": 5.8,
+   "productos": 92,
+   "sucursales": 14,
+   "observaciones": 2352,
+   "nivelPrecios": 98.2
+  },
+  {
+   "provinceId": "86",
+   "categoryId": "panificados",
+   "dispersion": null,
+   "productos": 4,
+   "sucursales": 6,
+   "observaciones": 881,
+   "nivelPrecios": 98.3
+  },
+  {
+   "provinceId": "18",
+   "categoryId": "panificados",
+   "dispersion": 5.1,
+   "productos": 171,
+   "sucursales": 9,
+   "observaciones": 1695,
+   "nivelPrecios": 99.4
+  },
+  {
+   "provinceId": "46",
+   "categoryId": "panificados",
+   "dispersion": 2.6,
+   "productos": 5,
+   "sucursales": 4,
+   "observaciones": 790,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "74",
+   "categoryId": "panificados",
+   "dispersion": 1.7,
+   "productos": 123,
+   "sucursales": 7,
+   "observaciones": 1426,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "22",
+   "categoryId": "panificados",
+   "dispersion": 8,
+   "productos": 133,
+   "sucursales": 5,
+   "observaciones": 1182,
+   "nivelPrecios": 98
+  },
+  {
+   "provinceId": "18",
+   "categoryId": "bebidas",
+   "dispersion": 4.9,
+   "productos": 455,
+   "sucursales": 9,
+   "observaciones": 4208,
+   "nivelPrecios": 98.3
+  },
+  {
+   "provinceId": "46",
+   "categoryId": "bebidas",
+   "dispersion": 1.5,
+   "productos": 40,
+   "sucursales": 4,
+   "observaciones": 2608,
+   "nivelPrecios": 99.8
+  },
+  {
+   "provinceId": "74",
+   "categoryId": "bebidas",
+   "dispersion": 1.7,
+   "productos": 423,
+   "sucursales": 7,
+   "observaciones": 4352,
+   "nivelPrecios": 99.7
+  },
+  {
+   "provinceId": "66",
+   "categoryId": "bebidas",
+   "dispersion": 6.9,
+   "productos": 694,
+   "sucursales": 21,
+   "observaciones": 12372,
+   "nivelPrecios": 97.6
+  },
+  {
+   "provinceId": "70",
+   "categoryId": "bebidas",
+   "dispersion": 5.9,
+   "productos": 319,
+   "sucursales": 14,
+   "observaciones": 7883,
+   "nivelPrecios": 97.8
+  },
+  {
+   "provinceId": "38",
+   "categoryId": "bebidas",
+   "dispersion": 9.8,
+   "productos": 7,
+   "sucursales": 6,
+   "observaciones": 2231,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "86",
+   "categoryId": "bebidas",
+   "dispersion": 4.2,
+   "productos": 21,
+   "sucursales": 6,
+   "observaciones": 2720,
+   "nivelPrecios": 97.1
+  },
+  {
+   "provinceId": "90",
+   "categoryId": "bebidas",
+   "dispersion": 5.1,
+   "productos": 763,
+   "sucursales": 23,
+   "observaciones": 13812,
+   "nivelPrecios": 98.7
+  },
+  {
+   "provinceId": "22",
+   "categoryId": "bebidas",
+   "dispersion": 8.1,
+   "productos": 373,
+   "sucursales": 5,
+   "observaciones": 2688,
+   "nivelPrecios": 96.6
+  },
+  {
+   "provinceId": "10",
+   "categoryId": "bebidas",
+   "dispersion": 3.7,
+   "productos": 603,
+   "sucursales": 8,
+   "observaciones": 4995,
+   "nivelPrecios": 99.3
+  },
+  {
+   "provinceId": "18",
+   "categoryId": "lacteos",
+   "dispersion": 4.6,
+   "productos": 267,
+   "sucursales": 9,
+   "observaciones": 2415,
+   "nivelPrecios": 99.2
+  },
+  {
+   "provinceId": "22",
+   "categoryId": "lacteos",
+   "dispersion": 6.8,
+   "productos": 233,
+   "sucursales": 5,
+   "observaciones": 1669,
+   "nivelPrecios": 97.5
+  },
+  {
+   "provinceId": "66",
+   "categoryId": "almacen",
+   "dispersion": 9.6,
+   "productos": 255,
+   "sucursales": 21,
+   "observaciones": 5626,
+   "nivelPrecios": 97.4
+  },
+  {
+   "provinceId": "70",
+   "categoryId": "almacen",
+   "dispersion": 7.4,
+   "productos": 141,
+   "sucursales": 14,
+   "observaciones": 3443,
+   "nivelPrecios": 96.7
+  },
+  {
+   "provinceId": "10",
+   "categoryId": "almacen",
+   "dispersion": 3.8,
+   "productos": 324,
+   "sucursales": 8,
+   "observaciones": 2465,
+   "nivelPrecios": 96.3
+  },
+  {
+   "provinceId": "18",
+   "categoryId": "almacen",
+   "dispersion": 6.3,
+   "productos": 224,
+   "sucursales": 9,
+   "observaciones": 2569,
+   "nivelPrecios": 98.6
+  },
+  {
+   "provinceId": "90",
+   "categoryId": "almacen",
+   "dispersion": 7.6,
+   "productos": 291,
+   "sucursales": 23,
+   "observaciones": 6452,
+   "nivelPrecios": 98.4
+  },
+  {
+   "provinceId": "46",
+   "categoryId": "almacen",
+   "dispersion": 5.2,
+   "productos": 19,
+   "sucursales": 4,
+   "observaciones": 1097,
+   "nivelPrecios": 96.6
+  },
+  {
+   "provinceId": "38",
+   "categoryId": "almacen",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 6,
+   "observaciones": 1023,
+   "nivelPrecios": 95.3
+  },
+  {
+   "provinceId": "22",
+   "categoryId": "almacen",
+   "dispersion": 8.5,
+   "productos": 198,
+   "sucursales": 5,
+   "observaciones": 1661,
+   "nivelPrecios": 97.3
+  },
+  {
+   "provinceId": "74",
+   "categoryId": "almacen",
+   "dispersion": 1.9,
+   "productos": 180,
+   "sucursales": 7,
+   "observaciones": 2160,
+   "nivelPrecios": 96.9
+  },
+  {
+   "provinceId": "86",
+   "categoryId": "almacen",
+   "dispersion": 9.2,
+   "productos": 20,
+   "sucursales": 6,
+   "observaciones": 1387,
+   "nivelPrecios": 96.1
+  },
+  {
+   "provinceId": "18",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 6.8,
+   "productos": 36,
+   "sucursales": 9,
+   "observaciones": 798,
+   "nivelPrecios": 99.1
+  },
+  {
+   "provinceId": "46",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": null,
+   "productos": 4,
+   "sucursales": 4,
+   "observaciones": 351,
+   "nivelPrecios": 99.6
+  },
+  {
+   "provinceId": "74",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 2.6,
+   "productos": 22,
+   "sucursales": 7,
+   "observaciones": 650,
+   "nivelPrecios": 98.6
+  },
+  {
+   "provinceId": "90",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 7.2,
+   "productos": 64,
+   "sucursales": 23,
+   "observaciones": 2010,
+   "nivelPrecios": 99.4
+  },
+  {
+   "provinceId": "70",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 6.9,
+   "productos": 24,
+   "sucursales": 14,
+   "observaciones": 1073,
+   "nivelPrecios": 97.5
+  },
+  {
+   "provinceId": "66",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 8.4,
+   "productos": 57,
+   "sucursales": 21,
+   "observaciones": 1738,
+   "nivelPrecios": 98.1
+  },
+  {
+   "provinceId": "10",
+   "categoryId": "carnes",
+   "dispersion": 3.2,
+   "productos": 83,
+   "sucursales": 8,
+   "observaciones": 683,
+   "nivelPrecios": 99
+  },
+  {
+   "provinceId": "86",
+   "categoryId": "carnes",
+   "dispersion": 7.9,
+   "productos": 12,
+   "sucursales": 6,
+   "observaciones": 564,
+   "nivelPrecios": 99
+  },
+  {
+   "provinceId": "38",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 6,
+   "observaciones": 420,
+   "nivelPrecios": 99.4
+  },
+  {
+   "provinceId": "10",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 2.9,
+   "productos": 63,
+   "sucursales": 8,
+   "observaciones": 648,
+   "nivelPrecios": 99.7
+  },
+  {
+   "provinceId": "86",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 6.1,
+   "productos": 6,
+   "sucursales": 6,
+   "observaciones": 515,
+   "nivelPrecios": 98.4
+  },
+  {
+   "provinceId": "22",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 10,
+   "productos": 30,
+   "sucursales": 5,
+   "observaciones": 425,
+   "nivelPrecios": 98.6
+  },
+  {
+   "provinceId": "70",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 5.4,
+   "productos": 150,
+   "sucursales": 14,
+   "observaciones": 2654,
+   "nivelPrecios": 97.3
+  },
+  {
+   "provinceId": "66",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 8.1,
+   "productos": 382,
+   "sucursales": 21,
+   "observaciones": 5269,
+   "nivelPrecios": 96.7
+  },
+  {
+   "provinceId": "86",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 8,
+   "productos": 11,
+   "sucursales": 6,
+   "observaciones": 1182,
+   "nivelPrecios": 96.8
+  },
+  {
+   "provinceId": "74",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 2.5,
+   "productos": 167,
+   "sucursales": 7,
+   "observaciones": 1933,
+   "nivelPrecios": 97.3
+  },
+  {
+   "provinceId": "90",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 6.2,
+   "productos": 420,
+   "sucursales": 23,
+   "observaciones": 5890,
+   "nivelPrecios": 98.5
+  },
+  {
+   "provinceId": "10",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 4.7,
+   "productos": 392,
+   "sucursales": 8,
+   "observaciones": 2346,
+   "nivelPrecios": 95.7
+  },
+  {
+   "provinceId": "46",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 4.4,
+   "productos": 9,
+   "sucursales": 4,
+   "observaciones": 1028,
+   "nivelPrecios": 97.1
+  },
+  {
+   "provinceId": "38",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 6,
+   "observaciones": 751,
+   "nivelPrecios": 95.8
+  },
+  {
+   "provinceId": "18",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 5.4,
+   "productos": 254,
+   "sucursales": 9,
+   "observaciones": 2455,
+   "nivelPrecios": 99.9
+  },
+  {
+   "provinceId": "22",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 8,
+   "productos": 281,
+   "sucursales": 5,
+   "observaciones": 1901,
+   "nivelPrecios": 97.8
+  },
+  {
+   "provinceId": "70",
+   "categoryId": "carnes",
+   "dispersion": 4.5,
+   "productos": 51,
+   "sucursales": 14,
+   "observaciones": 1064,
+   "nivelPrecios": 98.9
+  },
+  {
+   "provinceId": "46",
+   "categoryId": "carnes",
+   "dispersion": 7.2,
+   "productos": 8,
+   "sucursales": 4,
+   "observaciones": 367,
+   "nivelPrecios": 99.5
+  },
+  {
+   "provinceId": "74",
+   "categoryId": "carnes",
+   "dispersion": 3.1,
+   "productos": 46,
+   "sucursales": 7,
+   "observaciones": 699,
+   "nivelPrecios": 99.5
+  },
+  {
+   "provinceId": "94",
+   "categoryId": "carnes",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 14,
+   "observaciones": 856,
+   "nivelPrecios": 99.3
+  },
+  {
+   "provinceId": "78",
+   "categoryId": "bebidas",
+   "dispersion": 3.2,
+   "productos": 294,
+   "sucursales": 30,
+   "observaciones": 16630,
+   "nivelPrecios": 103.2
+  },
+  {
+   "provinceId": "78",
+   "categoryId": "lacteos",
+   "dispersion": 3.6,
+   "productos": 79,
+   "sucursales": 30,
+   "observaciones": 9337,
+   "nivelPrecios": 107.4
+  },
+  {
+   "provinceId": "78",
+   "categoryId": "almacen",
+   "dispersion": 6.7,
+   "productos": 78,
+   "sucursales": 30,
+   "observaciones": 9233,
+   "nivelPrecios": 105.9
+  },
+  {
+   "provinceId": "94",
+   "categoryId": "panificados",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 14,
+   "observaciones": 3523,
+   "nivelPrecios": 101.1
+  },
+  {
+   "provinceId": "94",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 14,
+   "observaciones": 5713,
+   "nivelPrecios": 102.4
+  },
+  {
+   "provinceId": "94",
+   "categoryId": "almacen",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 14,
+   "observaciones": 4625,
+   "nivelPrecios": 103.4
+  },
+  {
+   "provinceId": "78",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": 3.4,
+   "productos": 17,
+   "sucursales": 30,
+   "observaciones": 1943,
+   "nivelPrecios": 104.1
+  },
+  {
+   "provinceId": "34",
+   "categoryId": "bebidas",
+   "dispersion": 0.2,
+   "productos": 36,
+   "sucursales": 5,
+   "observaciones": 1959,
+   "nivelPrecios": 100
+  },
+  {
+   "provinceId": "78",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 4.6,
+   "productos": 121,
+   "sucursales": 30,
+   "observaciones": 12287,
+   "nivelPrecios": 106
+  },
+  {
+   "provinceId": "78",
+   "categoryId": "panificados",
+   "dispersion": 7.4,
+   "productos": 46,
+   "sucursales": 30,
+   "observaciones": 7201,
+   "nivelPrecios": 104.4
+  },
+  {
+   "provinceId": "94",
+   "categoryId": "bebidas",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 14,
+   "observaciones": 7631,
+   "nivelPrecios": 101.4
+  },
+  {
+   "provinceId": "78",
+   "categoryId": "carnes",
+   "dispersion": 2.4,
+   "productos": 12,
+   "sucursales": 30,
+   "observaciones": 1473,
+   "nivelPrecios": 101.9
+  },
+  {
+   "provinceId": "94",
+   "categoryId": "lacteos",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 14,
+   "observaciones": 5047,
+   "nivelPrecios": 104.1
+  },
+  {
+   "provinceId": "34",
+   "categoryId": "panificados",
+   "dispersion": 0,
+   "productos": 8,
+   "sucursales": 5,
+   "observaciones": 884,
+   "nivelPrecios": 100.3
+  },
+  {
+   "provinceId": "34",
+   "categoryId": "lacteos",
+   "dispersion": 0.4,
+   "productos": 32,
+   "sucursales": 5,
+   "observaciones": 1440,
+   "nivelPrecios": 100.5
+  },
+  {
+   "provinceId": "94",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 14,
+   "observaciones": 1002,
+   "nivelPrecios": 102.4
+  },
+  {
+   "provinceId": "34",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": 2.4,
+   "productos": 27,
+   "sucursales": 5,
+   "observaciones": 1499,
+   "nivelPrecios": 101.6
+  },
+  {
+   "provinceId": "34",
+   "categoryId": "almacen",
+   "dispersion": 1.5,
+   "productos": 32,
+   "sucursales": 5,
+   "observaciones": 1495,
+   "nivelPrecios": 100.7
+  },
+  {
+   "provinceId": "34",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": null,
+   "productos": 3,
+   "sucursales": 5,
+   "observaciones": 562,
+   "nivelPrecios": 100.2
+  },
+  {
+   "provinceId": "34",
+   "categoryId": "carnes",
+   "dispersion": 2.4,
+   "productos": 18,
+   "sucursales": 5,
+   "observaciones": 711,
+   "nivelPrecios": 99.4
+  },
+  {
+   "provinceId": "54",
+   "categoryId": "bebidas",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 10,
+   "observaciones": 1511,
+   "nivelPrecios": 92.2
+  },
+  {
+   "provinceId": "54",
+   "categoryId": "lacteos",
+   "dispersion": null,
+   "productos": 4,
+   "sucursales": 10,
+   "observaciones": 2793,
+   "nivelPrecios": 95.3
+  },
+  {
+   "provinceId": "54",
+   "categoryId": "almacen",
+   "dispersion": null,
+   "productos": 1,
+   "sucursales": 10,
+   "observaciones": 2733,
+   "nivelPrecios": 97.6
+  },
+  {
+   "provinceId": "54",
+   "categoryId": "higiene-y-limpieza",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 10,
+   "observaciones": 1783,
+   "nivelPrecios": 97.8
+  },
+  {
+   "provinceId": "54",
+   "categoryId": "carnes",
+   "dispersion": null,
+   "productos": 0,
+   "sucursales": 3,
+   "observaciones": 387,
+   "nivelPrecios": 98.1
+  },
+  {
+   "provinceId": "54",
+   "categoryId": "frutas-y-verduras",
+   "dispersion": null,
+   "productos": 3,
+   "sucursales": 10,
+   "observaciones": 464,
+   "nivelPrecios": 96.2
+  },
+  {
+   "provinceId": "54",
+   "categoryId": "panificados",
+   "dispersion": null,
+   "productos": 2,
+   "sucursales": 10,
+   "observaciones": 1393,
+   "nivelPrecios": 96.8
+  }
+ ]
+}

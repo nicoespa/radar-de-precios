@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { CategoryRecord, TimeWindow } from "@/data/types";
-import { WINDOW_LABEL } from "@/lib/repository";
+import { WINDOW_LABEL } from "@/lib/repository/labels";
 import { CategoryRanking } from "@/components/viz/category-ranking";
 import { cn } from "@/lib/utils";
 

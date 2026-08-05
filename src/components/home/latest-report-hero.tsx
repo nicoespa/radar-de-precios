@@ -26,7 +26,7 @@ export function LatestReportHero({ summary }: { summary: LatestSummary }) {
               <p className="versalita text-tinta-suave text-sm">
                 Índice de Competencia de Precios
               </p>
-              <DemoBadge compact />
+              {summary.isDemoData ? <DemoBadge compact /> : null}
             </div>
 
             <h1 className="font-editorial text-tinta text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.025em] text-balance sm:text-[3.5rem] lg:text-[4rem]">

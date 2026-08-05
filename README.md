@@ -7,9 +7,27 @@ de la Argentina, del **Centro de Estudios Cuantitativos en Negocios** (Universid
 Andrés).
 
 > [!IMPORTANT]
-> **Todas las cifras del sitio son simuladas.** No provienen de SEPA ni fueron publicadas por
-> el Centro. Están para mostrar cómo funciona el producto y para que la interfaz se ejercite
-> contra datos verosímiles. Ver [Conectar datos reales](docs/CONECTAR-DATOS.md).
+> El sitio tiene **dos fuentes de datos**, elegibles con `RADAR_FUENTE` en `.env.local`:
+>
+> - `RADAR_FUENTE=sepa` — **datos reales** del dataset abierto de SEPA, procesados por
+>   `npm run sepa` con una canasta y una fórmula **provisorias** (la metodología oficial la
+>   define el Centro). Ver [docs/FUENTE-SEPA.md](docs/FUENTE-SEPA.md).
+> - Sin la variable — **datos simulados** de demostración, con sus avisos en toda la interfaz.
+>
+> Los avisos de demostración son condicionales al origen: con datos reales se apagan solos.
+
+## Fuente y atribución
+
+**El trabajo de datos no es de este proyecto.** El relevamiento de precios es del Estado
+argentino: los comercios informan diariamente sus precios por obligación normativa (SEPA,
+Res. 12/2016 y 678/2020) y la Secretaría de Comercio los publica como datos abiertos en el
+dataset [**Precios Claros - Base SEPA**](https://datos.produccion.gob.ar/dataset/sepa-precios)
+(licencia Creative Commons Atribución 4.0). Este repositorio es solamente la capa de análisis
+y visualización que el Centro construye encima de esa fuente.
+
+La investigación completa de la fuente —qué publica, con qué frecuencia, la estructura interna
+de los archivos y el plan para ingerirla de forma automática— está en
+[docs/FUENTE-SEPA.md](docs/FUENTE-SEPA.md).
 
 ---
 
@@ -39,7 +57,8 @@ npm run dev          # http://localhost:3000
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Build de producción |
 | `npm start` | Sirve el build |
-| `npm test` | Corre la suite (108 tests) |
+| `npm test` | Corre la suite (127 tests) |
+| `npm run sepa` | Baja los volcados diarios de SEPA, los procesa y consolida (docs/FUENTE-SEPA.md) |
 | `npm run test:watch` | Tests en modo watch |
 | `npm run typecheck` | TypeScript sin emitir |
 | `npm run lint` | ESLint |
@@ -111,11 +130,14 @@ src/
 └── lib/
     ├── repository/           ★ La frontera con los datos
     │   ├── types.ts          interface PriceDataRepository
-    │   ├── mock.ts           Implementación sobre los datos simulados
-    │   └── index.ts          getPriceDataRepository() ← cambiar acá para conectar
+    │   ├── mock.ts           Agregación completa + datos simulados por defecto
+    │   ├── sepa.ts           Datos reales de SEPA (lee data/procesado/mensual.json)
+    │   ├── labels.ts         Etiquetas compartidas con componentes de cliente
+    │   └── index.ts          getPriceDataRepository() ← elige la fuente por RADAR_FUENTE
     ├── format.ts             Formateo es-AR: coma decimal, pp, meses
     ├── stats.ts              Percentiles y niveles interpretativos
     ├── filters.ts            Estado del explorador ↔ query string
+    ├── preferences.ts        Jurisdicción elegida, guardada sólo en el dispositivo
     ├── insight.ts            Oraciones generadas a partir de los datos
     ├── viz/scales.ts         Escalas de color accesibles
     └── utils.ts              cn()
@@ -206,6 +228,8 @@ valores inválidos se descartan en lugar de romper la página.
 
 ## Documentación
 
+- [docs/FUENTE-SEPA.md](docs/FUENTE-SEPA.md) — la fuente real: qué publica el dataset de SEPA,
+  su estructura, y el plan de ingesta automática.
 - [docs/CONECTAR-DATOS.md](docs/CONECTAR-DATOS.md) — cómo reemplazar los mocks por API, CSV o
   base de datos.
 - [docs/DECISIONES-UX.md](docs/DECISIONES-UX.md) — qué se decidió, por qué, y qué se descartó.

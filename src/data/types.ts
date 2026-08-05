@@ -285,6 +285,8 @@ export type DatasetMetadata = {
   sourceName: string;
   sourceFullName: string;
   sourceUrl: string;
+  /** Licencia con la que la fuente publica el dataset original. */
+  sourceLicense: string;
   license: string;
   licenseUrl?: string;
   updateFrequency: string;
